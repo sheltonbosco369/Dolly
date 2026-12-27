@@ -1,0 +1,6 @@
+{
+  "name": "For Pratheepa — Before We Begin",
+  "description": "A personal confession keepsake website from Shelton for Pratheepa (Chiku), opening with a regal portrait landing screen and unfolding through four illustrated moments, a royal confession card, and interactive response choices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

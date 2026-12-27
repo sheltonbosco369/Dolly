@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff7f3;
+  --color-blush: #ffe3ec;
+  --color-pink: #ffb6c9;
+  --color-rose: #fb6f92;
+  --color-deep: #b23a5d;
+  --color-plum: #5b2233;
+  --color-gold: #f4c77b;
+  --color-royal-maroon: #5c1a2b;
+  --color-royal-maroon-deep: #3d0f1c;
+  --color-royal-gold: #e8c468;
+  --color-royal-gold-light: #f6e3b4;
+
+  --font-sans: "Quicksand", system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-plum);
+    background-color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-blush) 100%);
+    overflow-x: hidden;
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.42;
+  }
+  88% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translateY(-112vh) translateX(28px) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes seam-float {
+  0% {
+    transform: translateY(10%) scale(0.65) rotate(-10deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-50%) scale(1) rotate(6deg);
+    opacity: 0.9;
+  }
+  86% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-118%) scale(0.7) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.15);
+  }
+  40% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes kenburns1 {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.11) translate(-2%, -1%);
+  }
+}
+
+@keyframes kenburns2 {
+  0% {
+    transform: scale(1.05) translate(1%, 1%);
+  }
+  100% {
+    transform: scale(1.14) translate(-2%, -2%);
+  }
+}
+
+@keyframes kenburns3 {
+  0% {
+    transform: scale(1) translate(-1%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate(2%, -1%);
+  }
+}
+
+@keyframes kenburns4 {
+  0% {
+    transform: scale(1.04) translate(0, -1%);
+  }
+  100% {
+    transform: scale(1.13) translate(-1%, 2%);
+  }
+}
+
+@keyframes jewel-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes jewel-glow {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 6px rgba(232, 196, 104, 0.6);
+  }
+  50% {
+    transform: scale(1.28);
+    box-shadow: 0 0 14px rgba(232, 196, 104, 1);
+  }
+}
+
+@keyframes crown-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 40px), 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-up {
+  animation-name: float-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.animate-seam-float {
+  animation-name: seam-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2.4s ease-in-out infinite;
+}
+
+.animate-beat {
+  animation: beat 1.15s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bob {
+  animation: bob 2s ease-in-out infinite;
+}
+
+.animate-kenburns-1 {
+  animation: kenburns1 16s ease-in-out infinite alternate;
+}
+
+.animate-kenburns-2 {
+  animation: kenburns2 15s ease-in-out infinite alternate;
+}
+
+.animate-kenburns-3 {
+  animation: kenburns3 17s ease-in-out infinite alternate;
+}
+
+.animate-kenburns-4 {
+  animation: kenburns4 16s ease-in-out infinite alternate;
+}
+
+.animate-jewel-pulse {
+  animation: jewel-pulse 3.5s ease-in-out infinite;
+}
+
+.animate-jewel-glow {
+  animation: jewel-glow 2.2s ease-in-out infinite;
+}
+
+.animate-crown-float {
+  animation: crown-float 3s ease-in-out infinite;
+}
+
+.animate-petal-fall {
+  animation: petal-fall 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.story-card-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-card-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* True alpha mask feathers only the outermost background edge so the subject stays 100% sharp */
+.portrait-seamless-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .portrait-seamless-mask {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 86%, transparent 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-up,
+  .animate-seam-float,
+  .animate-sparkle,
+  .animate-beat,
+  .animate-pop-in,
+  .animate-bob,
+  .animate-kenburns-1,
+  .animate-kenburns-2,
+  .animate-kenburns-3,
+  .animate-kenburns-4,
+  .animate-jewel-pulse,
+  .animate-jewel-glow,
+  .animate-crown-float,
+  .animate-petal-fall {
+    animation: none !important;
+  }
+
+  .story-card-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
